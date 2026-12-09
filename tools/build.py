@@ -20,6 +20,7 @@ head = """<!doctype html><html lang="ru"><head><meta charset="utf-8">
 </head><body>
 """
 s = s.replace("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js", "/assets/qrcode.js")  # своя копия: QR работает и без внешнего CDN
+s = s.replace('<p>К вашему дню — вместе.</p></div>', '<p>К вашему дню — вместе.</p><p class="partners" style="font-size:13px;line-height:1.7">Партнёры: <a href="https://opt.expert-bloknot.ru/">Эксперт Блокнот — дневники спортсменов и блокноты тренера оптом</a> · <a href="https://asyanova.ru/">АСЯ NOVA — песни для детей и конкурсов</a> · <a href="https://premierum.ru/">ПРЕМЬЕРУМ — продвижение юных артистов</a></p></div>', 1)  # партнёры в подвале
 (PUB / "index.html").write_text(head + s + "\n</body></html>\n", encoding="utf-8")
 for f in (SRC / "assets").iterdir():
     if f.suffix.lower() in (".jpg", ".png") or f.name == "credits.json":
